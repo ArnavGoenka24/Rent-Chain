@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RentChain — Mock UI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F4F3EF;
+    --surface: #FFFFFF;
+    --surface2: #F9F8F5;
+    --border: #E2E0D8;
+    --primary: #1C3D5A;
+    --primary-light: #2A5A82;
+    --accent: #3D9970;
+    --accent-light: #E8F5EE;
+    --warn: #C0392B;
+    --warn-light: #FDECEA;
+    --text: #1A1A1A;
+    --text2: #5A5A5A;
+    --text3: #9A9A9A;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--primary);
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+  .logo span { color: #5BC8A0; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .wallet-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+  .role-tag {
+    background: #5BC8A0;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* TAB BAR */
+  .tab-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+  }
+  .tab {
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* MAIN */
+  main { padding: 32px 40px; max-width: 1100px; margin: 0 auto; }
+
+  /* PAGE TITLE */
+  .page-header { margin-bottom: 28px; }
+  .page-header h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.4px; }
+  .page-header p { color: var(--text2); font-size: 14px; margin-top: 4px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text3);
+    margin-bottom: 16px;
+  }
+
+  /* STAT CARDS */
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+  .stat-label { font-size: 12px; color: var(--text3); font-weight: 500; margin-bottom: 8px; }
+  .stat-value { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; }
+  .stat-sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+  .stat-card.accent { border-left: 3px solid var(--accent); }
+  .stat-card.primary { border-left: 3px solid var(--primary); }
+  .stat-card.warn { border-left: 3px solid var(--warn); }
+
+  /* FORM */
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+  .form-label span { color: var(--warn); }
+  .form-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface2);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--primary-light); background: #fff; }
+  .form-input.mono { font-family: var(--mono); font-size: 13px; }
+  .form-hint { font-size: 12px; color: var(--text3); margin-top: 5px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: var(--radius-sm);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #2e7d56; }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-danger { background: var(--warn-light); color: var(--warn); border: 1px solid #F5C6C2; }
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
+  .btn-full { width: 100%; justify-content: center; }
+
+  /* STATUS BADGE */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-active { background: var(--accent-light); color: #1e6644; }
+  .badge-pending { background: #FEF3CD; color: #7d5a00; }
+  .badge-disputed { background: var(--warn-light); color: var(--warn); }
+  .badge-completed { background: #EEF2F8; color: var(--primary); }
+
+  /* AGREEMENT DETAIL */
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-key { color: var(--text2); }
+  .detail-val { font-weight: 500; }
+  .detail-val.mono { font-family: var(--mono); font-size: 13px; color: var(--text2); }
+
+  /* PAYMENT LOG */
+  .payment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .payment-date { color: var(--text2); }
+  .payment-amount { font-weight: 600; color: var(--accent); }
+  .on-time { font-size: 11px; background: var(--accent-light); color: #1e6644; padding: 2px 8px; border-radius: 10px; }
+
+  /* DEPOSIT BOX */
+  .deposit-box {
+    background: var(--primary);
+    border-radius: var(--radius);
+    padding: 24px;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .deposit-box .label { font-size: 12px; opacity: 0.7; margin-bottom: 6px; }
+  .deposit-box .amount { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+  .deposit-box .sub { font-size: 12px; opacity: 0.6; margin-top: 4px; }
+  .deposit-progress { margin-top: 16px; }
+  .progress-bar { background: rgba(255,255,255,0.15); border-radius: 4px; height: 6px; margin-top: 6px; overflow: hidden; }
+  .progress-fill { background: #5BC8A0; height: 100%; border-radius: 4px; }
+
+  /* ESCROW NOTE */
+  .escrow-note {
+    background: var(--accent-light);
+    border: 1px solid #B2DFC9;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #1e6644;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .escrow-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* SECTION HEADING */
+  .section-heading {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-heading .badge { font-size: 11px; }
+
+  /* PAGE TOGGLE */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* VIEW TOGGLE */
+  .view-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .view-btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text2);
+    transition: all 0.15s;
+  }
+  .view-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .mt-16 { margin-top: 16px; }
+  .flex-end { display: flex; justify-content: flex-end; gap: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Rent<span>Chain</span></div>
+  <div class="nav-right">
+    <span class="wallet-badge">0x5B38...eddC4</span>
+    <span class="role-tag">Landlord</span>
+  </div>
+</nav>
+
+<div class="tab-bar">
+  <div class="tab active" onclick="showPage('landlord')">Landlord Dashboard</div>
+  <div class="tab" onclick="showPage('tenant')">Tenant Dashboard</div>
+</div>
+
+<!-- LANDLORD PAGE -->
+<div id="page-landlord" class="page active">
+  <main>
+    <div class="page-header">
+      <h1>Landlord Dashboard</h1>
+      <p>Create and manage rental agreements. All terms are locked on-chain once created.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-card primary">
+        <div class="stat-label">Active Agreements</div>
+        <div class="stat-value">1</div>
+        <div class="stat-sub">1 pending deposit</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-label">Total Rent Collected</div>
+        <div class="stat-value">1.0 ETH</div>
+        <div class="stat-sub">Across all agreements</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Deposits in Escrow</div>
+        <div class="stat-value">2.0 ETH</div>
+        <div class="stat-sub">Held by smart contract</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <!-- CREATE AGREEMENT FORM -->
+      <div class="card">
+        <div class="card-title">Create New Agreement</div>
+
+        <div class="form-group">
+          <label class="form-label">Tenant Wallet Address <span>*</span></label>
+          <input class="form-input mono" type="text" placeholder="0xAb8483F64d9C6d1EcF9b849Ae677dD331..." value="0xAb8483F64d9C6d1EcF9b849Ae677dD3315835cb2"/>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Monthly Rent <span>*</span></label>
+            <input class="form-input" type="text" value="1 ETH"/>
+            <div class="form-hint">= 1,000,000,000,000,000,000 wei</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Security Deposit <span>*</span></label>
+            <input class="form-input" type="text" value="2 ETH"/>
+            <div class="form-hint">= 2,000,000,000,000,000,000 wei</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Lease Duration <span>*</span></label>
+          <input class="form-input" type="text" value="12 months"/>
+        </div>
+
+        <hr class="divider"/>
+
+        <div class="escrow-note">
+          <span class="escrow-icon">🔒</span>
+          <span>Once created, all terms are locked permanently on-chain. The deposit will be held in escrow by the smart contract — not in your wallet.</span>
+        </div>
+
+        <div class="flex-end">
+          <button class="btn btn-outline">Cancel</button>
+          <button class="btn btn-primary">Create Agreement on Blockchain</button>
+        </div>
+      </div>
+
+      <!-- EXISTING AGREEMENT -->
+      <div>
+        <div class="card" style="margin-bottom:20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div class="card-title" style="margin-bottom:0">Agreement #1</div>
+            <span class="badge badge-active">Active</span>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-key">Tenant</span>
+            <span class="detail-val mono">0xAb84...5cb2</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Monthly Rent</span>
+            <span class="detail-val">1.0 ETH</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Deposit (Escrow)</span>
+            <span class="detail-val">2.0 ETH</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Start Date</span>
+            <span class="detail-val">April 2026</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Duration</span>
+            <span class="detail-val">12 months</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Rent Paid</span>
+            <span class="detail-val" style="color:var(--accent)">1 of 12 payments</span>
+          </div>
+
+          <hr class="divider"/>
+
+          <div class="section-heading">Release Deposit</div>
+          <div class="form-group">
+            <label class="form-label">Deduction Amount</label>
+            <input class="form-input" type="text" placeholder="0.5 ETH"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Reason for Deduction <span style="color:var(--warn)">*</span></label>
+            <input class="form-input" type="text" placeholder="e.g. Damage to bathroom tiles"/>
+            <div class="form-hint">Required. Stored permanently on-chain and cannot be altered.</div>
+          </div>
+          <button class="btn btn-primary btn-full mt-16">Release Deposit with Reason</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- TENANT PAGE -->
+<div id="page-tenant" class="page">
+  <main>
+    <div class="page-header">
+      <h1>Tenant Dashboard</h1>
+      <p>View your agreement, track payments, and manage your security deposit.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-card primary">
+        <div class="stat-label">Agreement Status</div>
+        <div class="stat-value" style="font-size:20px;padding-top:4px"><span class="badge badge-active">Active</span></div>
+        <div class="stat-sub">Agreement #1</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-label">Rent Paid</div>
+        <div class="stat-value">1.0 ETH</div>
+        <div class="stat-sub">1 of 12 payments made</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Deposit in Escrow</div>
+        <div class="stat-value">2.0 ETH</div>
+        <div class="stat-sub">Held by smart contract</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <!-- DEPOSIT STATUS -->
+      <div>
+        <div class="deposit-box">
+          <div class="label">Security Deposit</div>
+          <div class="amount">2.0 ETH</div>
+          <div class="sub">Locked in smart contract escrow</div>
+          <div class="deposit-progress">
+            <div style="display:flex;justify-content:space-between;font-size:12px;opacity:0.7">
+              <span>Lease progress</span>
+              <span>1 / 12 months</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:8%"></div></div>
+          </div>
+        </div>
+
+        <div class="escrow-note">
+          <span class="escrow-icon">🔒</span>
+          <span>Your deposit is held by the smart contract. The landlord cannot access it without providing a written reason that is permanently recorded on-chain.</span>
+        </div>
+
+        <!-- PAY RENT -->
+        <div class="card">
+          <div class="card-title">Pay Monthly Rent</div>
+          <div class="detail-row">
+            <span class="detail-key">Amount Due</span>
+            <span class="detail-val">1.0 ETH</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Due Date</span>
+            <span class="detail-val">May 1, 2026</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Recipient</span>
+            <span class="detail-val mono">0x5B38...eddC4</span>
+          </div>
+          <button class="btn btn-accent btn-full mt-16">Pay 1.0 ETH Rent</button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <!-- PAYMENT HISTORY -->
+        <div class="card" style="margin-bottom:20px">
+          <div class="section-heading">
+            Payment History
+            <span class="badge badge-active">1 payment</span>
+          </div>
+          <div class="payment-item">
+            <div>
+              <div style="font-weight:500">April 2026 Rent</div>
+              <div class="payment-date">April 26, 2026 — Block #7</div>
+            </div>
+            <div style="text-align:right">
+              <div class="payment-amount">1.0 ETH</div>
+              <span class="on-time">On time</span>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--text3);margin-top:8px">All payments are recorded on-chain with timestamps. Neither party can alter this history.</p>
+        </div>
+
+        <!-- DISPUTE SECTION -->
+        <div class="card">
+          <div class="section-heading">Dispute a Deduction</div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:16px">If you disagree with a deposit deduction, you can raise a formal dispute. Your reason will be stored permanently on-chain alongside the landlord's deduction reason.</p>
+          <div class="form-group">
+            <label class="form-label">Deduction to Dispute</label>
+            <select class="form-input">
+              <option>Select a deduction...</option>
+              <option>0.5 ETH — Damage to bathroom tiles</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your Reason <span style="color:var(--warn)">*</span></label>
+            <input class="form-input" type="text" placeholder="e.g. Tiles were already damaged before move-in"/>
+            <div class="form-hint">This will be stored permanently on-chain and can be used as evidence.</div>
+          </div>
+          <button class="btn btn-danger btn-full">Submit Dispute On-Chain</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
